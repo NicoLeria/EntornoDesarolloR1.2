@@ -9,6 +9,7 @@ import java.util.Map;
 public class Biblioteca {
     private final Map<Integer, Libro> libros = new LinkedHashMap<>();
     private int siguienteId = 1;
+private final List<RegistroPrestamo> historial = new ArrayList<>();
 
     public Libro agregar(String titulo, String autor, String genero) {
         Libro libro = new Libro(siguienteId, validar(titulo),
@@ -66,6 +67,9 @@ public class Biblioteca {
         libros.remove(id);
         return true;
     }
+public List<RegistroPrestamo> consultarHistorial() {
+    return new ArrayList<>(historial);
+}
 
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
