@@ -12,7 +12,7 @@ public class Main {
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== Biblioteca-FP v1.2 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por género\n0. Salir");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por género\n7. Consultar historial de préstamos\n0. Salir");
                 System.out.print("Opción: ");
 
                 if (!entrada.hasNextLine()) return;
@@ -61,6 +61,20 @@ public class Main {
                                 }
                             }
                         }
+case "7" -> {
+    var historial = biblioteca.consultarHistorial();
+
+    if (historial.isEmpty()) {
+        System.out.println("No hay préstamos registrados.");
+    } else {
+        System.out.println("\n=== HISTORIAL DE PRÉSTAMOS ===");
+
+        for (RegistroPrestamo prestamo : historial) {
+            System.out.printf("ID: %d | Libro: %s | Prestatario: %s%n",
+                    prestamo.idLibro(), prestamo.titulo(), prestamo.prestatario());
+        }
+    }
+}
                         case "0" -> {
                             System.out.println("Hasta pronto.");
                             return;
