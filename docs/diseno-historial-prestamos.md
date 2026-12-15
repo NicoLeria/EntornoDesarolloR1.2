@@ -54,3 +54,19 @@ La mejora se integrará en las clases existentes de gestión de préstamos, mant
 
 Se comprobará el registro de préstamos, la consulta del historial y el comportamiento cuando no existan registros.
 
+
+
+\## 7. Archivos afectados
+
+
+
+Se revisarán las clases Java responsables de gestionar los préstamos y los libros para integrar el historial sin modificar innecesariamente las funcionalidades existentes.
+
+
+
+\## 8. Resultado esperado
+
+
+
+La aplicación permitirá mantener un registro de los préstamos realizados y consultar la información almacenada de forma sencilla.
+
