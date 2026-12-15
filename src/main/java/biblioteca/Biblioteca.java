@@ -43,14 +43,17 @@ private final List<RegistroPrestamo> historial = new ArrayList<>();
                 .toList();
     }
 
-    public boolean prestar(int id, String persona) {
-        Libro libro = libros.get(id);
-        if (libro == null || !libro.disponible()) return false;
+public boolean prestar(int id, String persona) {
+    Libro libro = libros.get(id);
+    if (libro == null || !libro.disponible()) return false;
 
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(),
-                libro.genero(), validar(persona)));
-        return true;
-    }
+    libros.put(id, new Libro(id, libro.titulo(), libro.autor(),
+            libro.genero(), validar(persona)));
+
+    historial.add(new RegistroPrestamo(id, libro.titulo(), validar(persona)));
+
+    return true;
+}
 
     public boolean devolver(int id) {
         Libro libro = libros.get(id);
