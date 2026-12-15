@@ -26,6 +26,15 @@ public class BibliotecaTest {
         boolean invalido = false;
         try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
+        // Pruebas de búsqueda por título
+comprobar(b.buscarPorTitulo("Libro").size() == 1, "Búsqueda por título");
+comprobar(b.buscarPorTitulo("LIBRO").size() == 1, "Búsqueda sin distinguir mayúsculas");
+
+// Pruebas de búsqueda por autor
+comprobar(b.buscarPorAutor("Autor B").size() == 1, "Búsqueda por autor");
+
+// Búsqueda sin resultados
+comprobar(b.buscarPorTitulo("Harry Potter").isEmpty(), "Búsqueda sin resultados");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }

@@ -19,6 +19,17 @@ public class Biblioteca {
     public List<Libro> listar() {
         return new ArrayList<>(libros.values());
     }
+    public List<Libro> buscarPorTitulo(String titulo) {
+    return libros.values().stream()
+            .filter(libro -> libro.titulo().toLowerCase().contains(titulo.toLowerCase()))
+            .toList();
+}
+
+public List<Libro> buscarPorAutor(String autor) {
+    return libros.values().stream()
+            .filter(libro -> libro.autor().toLowerCase().contains(autor.toLowerCase()))
+            .toList();
+}
 
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
