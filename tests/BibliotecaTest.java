@@ -1,5 +1,6 @@
 import biblioteca.Biblioteca;
 import biblioteca.Libro;
+import biblioteca.RegistroPrestamo;
 
 public class BibliotecaTest {
     private static int pruebas = 0;
@@ -53,6 +54,34 @@ comprobar(generos.listar().get(0).genero().equals("Novela"), "Conservar género 
 
 generos.devolver(libro1.id());
 comprobar(generos.listar().get(0).genero().equals("Novela"), "Conservar género al devolver");
+// Pruebas del historial de préstamos
+Biblioteca historial = new Biblioteca();
+
+comprobar(historial.consultarHistorial().isEmpty(),
+        "Historial inicialmente vacío");
+
+Libro libroHistorial = historial.agregar("El Principito", "Antoine de Saint-Exupéry");
+
+comprobar(historial.prestar(libroHistorial.id(), "Carlos"),
+        "Registrar préstamo en el historial");
+
+comprobar(historial.consultarHistorial().size() == 1,
+        "Guardar registro del préstamo");
+
+RegistroPrestamo registro = historial.consultarHistorial().get(0);
+
+comprobar(registro.idLibro() == libroHistorial.id()
+        && registro.titulo().equals("El Principito")
+        && registro.prestatario().equals("Carlos"),
+        "Comprobar información del registro");
+
+comprobar(!historial.prestar(libroHistorial.id(), "Ana")
+        && historial.consultarHistorial().size() == 1,
+        "No registrar préstamos duplicados");
+
+comprobar(historial.devolver(libroHistorial.id())
+        && historial.consultarHistorial().size() == 1,
+        "Conservar historial después de devolver");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
