@@ -22,3 +22,17 @@ El programa compara el texto introducido con los datos de los libros y muestra l
 - Buscar "El Quijote" por título.
 - Buscar "Miguel de Cervantes" por autor.
 - Buscar un título inexistente para comprobar que no hay resultados.
+
+## Ejemplos de búsqueda
+
+### Búsqueda por título
+- Entrada: El Quijote.
+- Resultado esperado: mostrar el libro El Quijote si existe en la biblioteca.
+
+### Búsqueda por autor
+- Entrada: Miguel de Cervantes.
+- Resultado esperado: mostrar los libros escritos por Miguel de Cervantes.
+
+### Búsqueda sin resultados
+- Entrada: Libro inexistente.
+- Resultado esperado: mostrar un mensaje indicando que no se han encontrado resultados.
