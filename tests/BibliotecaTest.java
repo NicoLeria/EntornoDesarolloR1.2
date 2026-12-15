@@ -35,6 +35,24 @@ comprobar(b.buscarPorAutor("Autor B").size() == 1, "Búsqueda por autor");
 
 // Búsqueda sin resultados
 comprobar(b.buscarPorTitulo("Harry Potter").isEmpty(), "Búsqueda sin resultados");
+// Pruebas de géneros literarios
+Biblioteca generos = new Biblioteca();
+
+Libro libro1 = generos.agregar("El Quijote", "Cervantes", "Novela");
+Libro libro2 = generos.agregar("Hamlet", "Shakespeare", "Teatro");
+Libro libro3 = generos.agregar("La Celestina", "Fernando de Rojas", "Novela");
+
+comprobar(libro1.genero().equals("Novela"), "Asignación de género");
+comprobar(generos.buscarPorGenero("Novela").size() == 2, "Buscar libros por género");
+comprobar(generos.buscarPorGenero("NOVELA").size() == 2, "Búsqueda sin distinguir mayúsculas");
+comprobar(generos.buscarPorGenero("Poesía").isEmpty(), "Género sin resultados");
+
+// Comprobar conservación del género
+generos.prestar(libro1.id(), "Ana");
+comprobar(generos.listar().get(0).genero().equals("Novela"), "Conservar género al prestar");
+
+generos.devolver(libro1.id());
+comprobar(generos.listar().get(0).genero().equals("Novela"), "Conservar género al devolver");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
