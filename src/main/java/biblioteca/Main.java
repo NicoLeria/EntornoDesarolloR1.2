@@ -6,28 +6,33 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Biblioteca biblioteca = new Biblioteca();
-        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
-        biblioteca.agregar("La metamorfosis", "Franz Kafka");
+        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes", "Novela");
+        biblioteca.agregar("La metamorfosis", "Franz Kafka", "Novela");
+
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.0 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.2 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por género\n7. Consultar historial de préstamos\n0. Salir");
                 System.out.print("Opción: ");
+
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
+
                 try {
                     switch (opcion) {
                         case "1" -> {
                             if (biblioteca.listar().isEmpty()) System.out.println("Catálogo vacío.");
                             for (Libro libro : biblioteca.listar()) {
                                 String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
-                                System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
+                                System.out.printf("%d | %s | %s | %s | %s%n",
+                                        libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado);
                             }
                         }
                         case "2" -> {
                             String titulo = leer(entrada, "Título: ");
                             String autor = leer(entrada, "Autor: ");
-                            Libro libro = biblioteca.agregar(titulo, autor);
+                            String genero = leer(entrada, "Género: ");
+                            Libro libro = biblioteca.agregar(titulo, autor, genero);
                             System.out.println("Libro añadido. ID: " + libro.id());
                         }
                         case "3" -> {
@@ -43,7 +48,37 @@ public class Main {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
                             System.out.println(biblioteca.eliminar(id) ? "Libro eliminado." : "Libro inexistente o prestado.");
                         }
-                        case "0" -> { System.out.println("Hasta pronto."); return; }
+                        case "6" -> {
+                            String genero = leer(entrada, "Género que desea consultar: ");
+                            var resultados = biblioteca.buscarPorGenero(genero);
+
+                            if (resultados.isEmpty()) {
+                                System.out.println("No hay libros de ese género.");
+                            } else {
+                                for (Libro libro : resultados) {
+                                    System.out.printf("%d | %s | %s | %s%n",
+                                            libro.id(), libro.titulo(), libro.autor(), libro.genero());
+                                }
+                            }
+                        }
+case "7" -> {
+    var historial = biblioteca.consultarHistorial();
+
+    if (historial.isEmpty()) {
+        System.out.println("No hay préstamos registrados.");
+    } else {
+        System.out.println("\n=== HISTORIAL DE PRÉSTAMOS ===");
+
+        for (RegistroPrestamo prestamo : historial) {
+            System.out.printf("ID: %d | Libro: %s | Prestatario: %s%n",
+                    prestamo.idLibro(), prestamo.titulo(), prestamo.prestatario());
+        }
+    }
+}
+                        case "0" -> {
+                            System.out.println("Hasta pronto.");
+                            return;
+                        }
                         default -> System.out.println("Opción no válida.");
                     }
                 } catch (IllegalArgumentException ex) {
