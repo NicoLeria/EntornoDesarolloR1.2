@@ -62,3 +62,19 @@ Si no existen libros asociados al género seleccionado, se mostrará un mensaje 
 
 \- Las funcionalidades anteriores siguen funcionando.
 
+
+
+\## 6. Decisiones de diseño
+
+
+
+La clasificación se realizará mediante el nombre del género literario asociado a cada libro.
+
+
+
+La consulta permitirá localizar los libros que coincidan con el género seleccionado.
+
+
+
+Se tendrá en cuenta que un género puede estar asociado a varios libros.
+
